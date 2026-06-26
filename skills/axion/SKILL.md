@@ -1,7 +1,7 @@
 ---
 name: axion
 description: "Forecast the probability of a future event with the Axion API. Use when asked the odds, likelihood, or a prediction for an uncertain or future event."
-version: 1.0.0
+version: 1.0.2
 license: MIT
 metadata: { "openclaw": { "primaryEnv": "AXION_API_KEY", "requires": { "env": ["AXION_API_KEY"], "bins": ["curl"] }, "emoji": "🔮", "homepage": "https://axion.eternis.ai/docs" }, "hermes": { "tags": ["Forecasting", "Predictions", "Research", "Markets"], "requires_toolsets": ["terminal"] } }
 required_environment_variables:
@@ -40,7 +40,7 @@ curl -s https://api.axion.eternis.ai/forecasts \
   -d '{"input": "Will the Fed cut rates in June 2026?", "effort": "high"}'
 ```
 
-Returns `{"id": "thread_...", "status": "starting"}`. Use `effort` `low`/`medium`/`high` and `max_forecasts` 1–10 to widen the run.
+Returns `{"id": "<token>", "status": "starting"}` — `id` is an opaque token (e.g. `L2d5qNdtxXjyjXGKTmKVMX`), no fixed prefix. Use it to poll. Set `effort` `low`/`medium`/`high` and `max_forecasts` 1–10 to widen the run.
 
 2. Poll until `status` is `completed` or `failed`, backing off a few seconds between calls:
 
@@ -59,6 +59,7 @@ Full request and response fields, webhooks, and credit rates: see [references/ax
 - A run takes roughly 15 seconds to 3 minutes. Poll with backoff; do not block.
 - Maximum 10 concurrent in-progress threads per account (429 otherwise).
 - The key is read from the environment. Never print or hard-code it. In sandboxed runs, make sure `AXION_API_KEY` is provided to the sandbox, not only to the host.
+- Successful responses are valid JSON, but a transient `5xx` (an upstream reset at the ingress) can return a short plain-text body instead of the usual `{"error": ...}` envelope. Check the HTTP status before parsing; on a non-2xx, retry the same request a few times with backoff rather than parsing the body as JSON.
 
 ## Verification
 

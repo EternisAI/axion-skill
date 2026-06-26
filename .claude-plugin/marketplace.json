@@ -10,7 +10,7 @@
       "name": "axion",
       "source": "./",
       "description": "Forecast the probability of a future event with the Axion API.",
-      "version": "1.0.0",
+      "version": "1.0.2",
       "license": "MIT",
       "homepage": "https://axion.eternis.ai/docs",
       "repository": "https://github.com/EternisAI/axion-skill",
