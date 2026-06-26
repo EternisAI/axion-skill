@@ -1,0 +1,26 @@
+{
+  "name": "axion-forecasting",
+  "owner": {
+    "name": "Eternis",
+    "email": "hello@eternis.ai"
+  },
+  "description": "Probabilistic forecasting from the Axion research API.",
+  "plugins": [
+    {
+      "name": "axion",
+      "source": "./",
+      "description": "Forecast the probability of a future event with the Axion API.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "homepage": "https://axion.eternis.ai/docs",
+      "repository": "https://github.com/EternisAI/axion-skill",
+      "author": {
+        "name": "Eternis"
+      },
+      "keywords": ["forecasting", "predictions", "research", "markets"],
+      "category": "research",
+      "strict": false,
+      "skills": ["./skills/axion"]
+    }
+  ]
+}
