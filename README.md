@@ -42,7 +42,7 @@ npx skills add https://github.com/EternisAI/axion-skill --skill axion
 ### OpenClaw
 
 ```
-clawhub install @eternisai/axion
+clawhub install @eternis/axion
 ```
 
 ### Hermes
