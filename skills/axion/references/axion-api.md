@@ -19,6 +19,7 @@ Start a forecast thread, or continue an existing one.
 | id | string | optional | Existing thread ID, for follow-up messages. |
 | max_forecasts | integer | optional | Number of forecasts to generate (1–10). Default 1. |
 | effort | string | optional | Analysis depth: `low`, `medium`, or `high`. Default `medium`. |
+| tier | string | optional | Cost tier: `default` or `scout`. Scout runs a multi-model fusion panel — lower cost, slower — billed at fusion cost. Requires the `costTiers` entitlement on your account (403 otherwise). Frozen at thread creation: on follow-up (`id` set) omit it to keep the thread's tier; a conflicting value is rejected. |
 | webhook_url | string | optional | URL to receive a POST callback on completion or failure. |
 
 Request:
