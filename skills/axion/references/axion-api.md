@@ -68,8 +68,20 @@ retries; poll as a fallback.
 ## Errors
 
 JSON body with an `error` field. Codes: 400 invalid request · 401 invalid/missing
-key · 402 insufficient credits · 404 thread not found · 422 invalid body · 429 too
-many concurrent threads (max 10) · 500 internal error.
+key · 402 insufficient credits · 404 thread not found · 422 invalid body · 429
+throttled · 500 internal error · 503 maintenance.
+
+Deliberate refusals also carry a machine-readable `code`. Match on it rather than
+on the message text:
+
+- `CONCURRENCY_LIMIT` (429) — you already have 10 forecasts running. It clears as
+  your own finish, so retrying before one does will be refused again.
+- `CAPACITY_QUEUE_FULL` (429) — the deployment's shared queue is full;
+  `Retry-After` gives the seconds until it has room. Only on deployments that run
+  an admission queue, which the hosted API does not.
+- `MAINTENANCE_MODE` (503) — Axion is read-only for planned maintenance. Reads
+  keep working and a forecast already running still finishes; retry after the
+  interval in `Retry-After` (300 seconds when the window has no scheduled end).
 
 ## Credits
 
