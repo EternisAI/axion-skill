@@ -59,6 +59,7 @@ Full request and response fields, webhooks, and credit rates: see [references/ax
 - A run takes roughly 15 seconds to 3 minutes. Poll with backoff; do not block.
 - Maximum 10 concurrent in-progress threads per account (429 with `"code": "CONCURRENCY_LIMIT"` otherwise). A 429 `CAPACITY_QUEUE_FULL` is a busy deployment rather than anything you did — wait out its `Retry-After` and send again.
 - A 503 `MAINTENANCE_MODE` means Axion is read-only for planned maintenance. Reads and already-running forecasts are unaffected; retry the write after `Retry-After`.
+- A 409 `THREAD_CANCELED` means the thread was stopped while your request was in flight — your own `stop` racing your own send, since you supply the thread `id`. Retrying against that thread keeps failing; start a new one.
 - The key is read from the environment. Never print or hard-code it. In sandboxed runs, make sure `AXION_API_KEY` is provided to the sandbox, not only to the host.
 - Successful responses are valid JSON, but a transient `5xx` (an upstream reset at the ingress) can return a short plain-text body instead of the usual `{"error": ...}` envelope. Check the HTTP status before parsing; on a non-2xx, retry the same request a few times with backoff rather than parsing the body as JSON.
 
