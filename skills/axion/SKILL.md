@@ -61,7 +61,7 @@ Full request and response fields, webhooks, and credit rates: see [references/ax
 - A 503 `MAINTENANCE_MODE` means Axion is read-only for planned maintenance. Reads and already-running forecasts are unaffected; retry the write after `Retry-After`.
 - A 409 `THREAD_CANCELED` means the thread was stopped while your request was in flight — your own `stop` racing your own send, since you supply the thread `id`. Retrying against that thread keeps failing; start a new one.
 - The key is read from the environment. Never print or hard-code it. In sandboxed runs, make sure `AXION_API_KEY` is provided to the sandbox, not only to the host.
-- Successful responses are valid JSON, but a transient `5xx` (an upstream reset at the ingress) can return a short plain-text body instead of the usual `{"error": ...}` envelope. Check the HTTP status before parsing; on a non-2xx, retry the same request a few times with backoff rather than parsing the body as JSON.
+- Successful responses are valid JSON, but a transient `5xx` (an upstream reset at the ingress) can return a short plain-text body instead of the usual `{"error": ...}` envelope. Check the HTTP status before parsing rather than parsing the body as JSON. Resending the same request unchanged is the right answer for a `5xx` only — the refusals above are deliberate, and each has its own, so retrying one of those on a timer just collects the same refusal.
 
 ## Verification
 

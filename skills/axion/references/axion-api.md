@@ -86,8 +86,9 @@ on the message text:
   `Retry-After` gives the seconds until it has room. Only on deployments that run
   an admission queue, which the hosted API does not.
 - `MAINTENANCE_MODE` (503) — Axion is read-only for planned maintenance. Reads
-  keep working and a forecast already running still finishes; retry after the
-  interval in `Retry-After` (300 seconds when the window has no scheduled end).
+  keep working and a forecast already running still finishes; resend the refused
+  write after the interval in `Retry-After` (300 seconds when the window has no
+  scheduled end).
 
 ## Credits
 
